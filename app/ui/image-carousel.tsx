@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image, { type StaticImageData } from 'next/image';
 import clsx from 'clsx';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
@@ -112,6 +112,11 @@ export default function ImageCarousel({
       >
         {loop.map((slide) => {
           const duplicate = slide.copy !== 1;
+          const desktopWidthRem = (slideHeightRem * slide.src.width) / slide.src.height;
+          const desktopSize = `${Math.ceil(desktopWidthRem)}rem`;
+          const mobileSize = crop
+            ? `${Math.max(22, Math.ceil((croppedPhoneHeightRem * slide.src.width) / slide.src.height))}rem`
+            : '85vw';
           return (
             <li
               key={`${slide.copy}-${slide.i}`}
@@ -134,17 +139,13 @@ export default function ImageCarousel({
                   src={slide.src}
                   alt={duplicate ? '' : slide.alt}
                   placeholder="blur"
-                  sizes={`(min-width: 640px) ${Math.ceil((slideHeightRem * slide.src.width) / slide.src.height)}rem, ${
+                  sizes={`(min-width: 640px) ${crop ? desktopSize : `min(${desktopSize}, 85vw)`}, ${mobileSize}`}
+                  style={crop ? undefined : ({ '--slide-width': `${desktopWidthRem}rem` } as CSSProperties)}
+                  className={
                     crop
-                      ? `${Math.max(22, Math.ceil((croppedPhoneHeightRem * slide.src.width) / slide.src.height))}rem`
-                      : '85vw'
-                  }`}
-                  className={clsx(
-                    'sm:h-[38rem] sm:w-auto',
-                    crop
-                      ? 'h-[26rem] w-[85vw] object-cover'
-                      : 'h-auto max-h-[38rem] w-[85vw] object-contain',
-                  )}
+                      ? 'h-[26rem] w-[85vw] object-cover sm:h-[38rem] sm:w-auto'
+                      : 'h-auto max-h-[38rem] w-[85vw] object-contain sm:w-[min(var(--slide-width),85vw)]'
+                  }
                 />
               </a>
             </li>

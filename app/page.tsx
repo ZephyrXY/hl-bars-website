@@ -22,6 +22,8 @@ import roofRedTileHouse from '@/public/images/roof-red-tile-house.jpg';
 import roofBrownInstalled from '@/public/images/roof-brown-longspan-installed.jpg';
 import roofWoodgrain from '@/public/images/roof-woodgrain-sheets.jpg';
 import roofRollforming from '@/public/images/roof-sheets-rollforming.jpg';
+import promoGoodWePackages from '@/public/images/New Package 1.jpg';
+import promoSolaxPackagesNaval from '@/public/images/New Package 2.jpg';
 import promoSolax from '@/public/images/promo-solax-packages.jpg';
 import promoHlPower from '@/public/images/promo-hl-power-11kw.jpg';
 import promoXtriple from '@/public/images/promo-xtriple-tiers.jpg';
@@ -44,6 +46,14 @@ const roofingSlides: CarouselSlide[] = [
 ];
 
 const packageSlides: CarouselSlide[] = [
+  {
+    src: promoGoodWePackages,
+    alt: 'GoodWe hybrid solar packages from 3 to 12 kW, priced from ₱230,000 to ₱530,000.',
+  },
+  {
+    src: promoSolaxPackagesNaval,
+    alt: 'SolaX hybrid solar packages from 6 to 12 kW, priced from ₱345,000 to ₱570,000 with installation included.',
+  },
   {
     src: promoSolarKit280Ah,
     alt: '₱85,000 2 kW hybrid solar kit with a 12.8 V 280 Ah LiFePO₄ battery and five 600 W panels. Installation is separate.',
